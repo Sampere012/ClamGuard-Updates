@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -232,7 +233,9 @@ def sync_databases(manifest: dict, token: str, tmp: str) -> bool:
 def sync_packages(manifest: dict, token: str, tmp: str) -> bool:
     """Sincroniza los .msi/.deb oficiales segun la arquitectura del release oficial."""
     official = api_json(OFFICIAL_RELEASES_API, token)
-    version = str(official.get("tag_name", "")).lstrip("v")
+    tag = str(official.get("tag_name", ""))
+    match = re.search(r"(\d+(?:\.\d+)+)", tag)
+    version = match.group(1) if match else ""
     if not version:
         raise RuntimeError("No se pudo leer la ultima version oficial de ClamAV")
     assets = {a["name"]: a for a in official.get("assets", [])}
