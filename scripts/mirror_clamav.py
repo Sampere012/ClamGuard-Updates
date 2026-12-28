@@ -252,11 +252,13 @@ def sync_packages(manifest: dict, token: str, tmp: str) -> bool:
                 download(assets[base]["browser_download_url"], path)
             wanted_names.append(base)
             wanted_files.append(base)
-            manifest.setdefault("packages", {}).setdefault(key, {})["official_name"] = base
+            entry = manifest.setdefault("packages", {}).setdefault(key, {})
             if base.endswith(".sig"):
-                manifest["packages"][key]["signature_url"] = ""
+                entry["signature_name"] = base
+                entry["signature_url"] = ""
             else:
-                manifest["packages"][key].update({
+                entry["official_name"] = base
+                entry.update({
                     "version": version,
                     "size": os.path.getsize(path),
                     "sha256": sha256_file(path),
@@ -267,10 +269,9 @@ def sync_packages(manifest: dict, token: str, tmp: str) -> bool:
     for name, url in urls.items():
         for key in manifest.get("packages", {}).values():
             if key.get("official_name") == name:
-                if name.endswith(".sig"):
-                    key["signature_url"] = url
-                else:
-                    key["url"] = url
+                key["url"] = url
+            elif key.get("signature_name") == name:
+                key["signature_url"] = url
     changed = manifest.get("official_clamav_version") != version
     manifest["official_clamav_version"] = version
     return changed
