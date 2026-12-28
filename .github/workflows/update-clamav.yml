@@ -1,0 +1,46 @@
+name: Actualizar espejo ClamAV (DB + MSI/DEB)
+
+on:
+  schedule:
+    # Cada 6 horas (horario UTC)
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clamav-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sincronizar firmas y paquetes oficiales
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/mirror_clamav.py
+
+      - name: Publicar db/ y manifest.json
+        run: |
+          git config user.name "clamguard-bot"
+          git config user.email "clamguard-bot@users.noreply.github.com"
+          git add -A db manifest.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en las firmas"
+          else
+            git commit -m "Actualizar firmas ClamAV e indice ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            git push origin main
+          fi

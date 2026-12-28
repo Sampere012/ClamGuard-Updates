@@ -1,0 +1,55 @@
+name: Publicar ClamGuard (version.json + instalador)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version a publicar (ej. 2.0.1)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Publicar instalador y version.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          set -e
+          VER="${APP_VERSION#v}"
+          DLL=$(find installer -maxdepth 1 -name 'ClamGuard-Setup-*.exe' | sort -V | tail -1 || true)
+          TAG="clamguard-v${VER}"
+          gh release create "$TAG" --title "ClamGuard ${VER}" --notes "Actualizacion automatica de ClamGuard ${VER}" || true
+          URL=""
+          if [ -n "$DLL" ]; then
+            gh release upload "$TAG" "$DLL" --clobber
+            URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/$(basename "$DLL")"
+          fi
+          python - "$VER" "$URL" <<'PY'
+          import json, sys, datetime
+          ver, url = sys.argv[1], sys.argv[2]
+          with open("version.json", "w", encoding="utf-8") as fh:
+              json.dump({
+                  "version": ver,
+                  "url": url,
+                  "notes": "Actualizacion de ClamGuard",
+                  "published": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+              }, fh, indent=2, ensure_ascii=False)
+              fh.write("\n")
+          PY
+          git config user.name "clamguard-bot"
+          git config user.email "clamguard-bot@users.noreply.github.com"
+          git add version.json
+          git diff --cached --quiet || (git commit -m "ClamGuard ${VER}" && git push origin main)
