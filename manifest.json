@@ -40,7 +40,8 @@
       "size": 224510215,
       "sha256": "58876d43d212bef67c104c8d1a1caf59834e03bc3571a7bb418a27d196726d79",
       "official_url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.win.x64.msi",
-      "signature_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.win.x64.msi.sig"
+      "signature_url": "",
+      "url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.win.x64.msi.sig"
     },
     "win_x86_msi": {
       "official_name": "clamav-1.5.5.win.win32.msi.sig",
@@ -48,7 +49,8 @@
       "size": 189915243,
       "sha256": "49ccdde4b1fc313fe3ee0ac2f6c5ea3427acd12ac459baca6f1a51438897381d",
       "official_url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.win.win32.msi",
-      "signature_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.win.win32.msi.sig"
+      "signature_url": "",
+      "url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.win.win32.msi.sig"
     },
     "win_arm64_msi": {
       "official_name": "clamav-1.5.5.win.arm64.msi.sig",
@@ -56,7 +58,8 @@
       "size": 201199891,
       "sha256": "3cb67d42d5685928dce767ba6a40381fd8da9674502f107dbb19ab235103d7ca",
       "official_url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.win.arm64.msi",
-      "signature_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.win.arm64.msi.sig"
+      "signature_url": "",
+      "url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.win.arm64.msi.sig"
     },
     "linux_x86_64_deb": {
       "official_name": "clamav-1.5.5.linux.x86_64.deb.sig",
@@ -64,7 +67,8 @@
       "size": 107577342,
       "sha256": "fff17fb1f8917d1ea1308c9736dabe376077458aba000a5dadcce7193a8c538c",
       "official_url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.x86_64.deb",
-      "signature_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.linux.x86_64.deb.sig"
+      "signature_url": "",
+      "url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.linux.x86_64.deb.sig"
     },
     "linux_aarch64_deb": {
       "official_name": "clamav-1.5.5.linux.aarch64.deb.sig",
@@ -72,7 +76,8 @@
       "size": 110267244,
       "sha256": "3df976260dd631936f945c7b92e32bf530f43dab05a8a469b3a8cbb5d83b6100",
       "official_url": "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.linux.aarch64.deb",
-      "signature_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.linux.aarch64.deb.sig"
+      "signature_url": "",
+      "url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-packages/clamav-1.5.5.linux.aarch64.deb.sig"
     }
   },
   "official_clamav_version": "1.5.5"
