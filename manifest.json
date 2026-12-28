@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "updated": "2026-12-28T03:21:23Z",
+  "database": {
+    "daily.cvd": {
+      "version": "28223",
+      "built": "27 Dec 2026 06-25 +0000",
+      "signatures": "355842",
+      "size": 23445786,
+      "sha256": "c3d70006b366a98c4efe3c97338afd6106bb8f2a5a4857012e2776bfd1bd2495",
+      "md5": "88a85eb4c653968948d8e03c4afcae5f",
+      "url": "https://raw.githubusercontent.com/Sampere012/ClamGuard-Updates/main/db/daily.cvd",
+      "release_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-db/daily.cvd"
+    },
+    "main.cvd": {
+      "version": "63",
+      "built": "16 Dec 2025 23-18 +0000",
+      "signatures": "3287027",
+      "size": 89072577,
+      "sha256": "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365",
+      "md5": "9c353a6b32555186a45a61c6441f38c0",
+      "url": "https://raw.githubusercontent.com/Sampere012/ClamGuard-Updates/main/db/main.cvd",
+      "release_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-db/main.cvd"
+    },
+    "bytecode.cvd": {
+      "version": "339",
+      "built": "11 Sep 2025 08-29 -0400",
+      "signatures": "80",
+      "size": 281702,
+      "sha256": "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb",
+      "md5": "8bdb03f60b90cfc4c8d500543233de96",
+      "url": "https://raw.githubusercontent.com/Sampere012/ClamGuard-Updates/main/db/bytecode.cvd",
+      "release_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-db/bytecode.cvd"
+    }
+  },
+  "packages": {},
+  "official_clamav_version": "clamav-1.5.5"
+}
