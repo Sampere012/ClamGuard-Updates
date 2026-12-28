@@ -82,11 +82,11 @@ def download(url: str, dest: str, retries: int = 3, ua: str = UA) -> None:
 def verify_cvd(path: str) -> dict:
     """Verifica la integridad interna del CVD (MD5 del cuerpo contra la cabecera)."""
     with open(path, "rb") as fh:
-        header = fh.readline()
+        header = fh.read(512)
         body_hash = hashlib.md5()
         for chunk in iter(lambda: fh.read(CHUNK), b""):
             body_hash.update(chunk)
-    fields = header.decode("latin-1", "replace").strip().split(":")
+    fields = header.decode("latin-1", "replace").split("\n", 1)[0].strip().split(":")
     if len(fields) < 6 or fields[0] != "ClamAV-VDB":
         raise ValueError(f"Cabecera CVD invalida en {path}")
     expected = fields[5].strip().lower()
