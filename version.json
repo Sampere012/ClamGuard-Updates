@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
   "url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamguard-app/ClamGuard-Setup-2.0.0.exe",
-  "sha256": "51594ad9e5c2c752846dd9e91cce944b26ddc01f6441423b5b7592318845c9d5",
-  "size": 38526138,
-  "notes": "Instalador oficial con licencia obligatoria, espejo de GitHub y contacto para licencias.",
+  "sha256": "53ffb9b377a7b1b2660377b8ac1c67496384ec7b67b1eabc81d78fbab50f9bd7",
+  "size": 38527504,
+  "notes": "Instalador oficial con licencia obligatoria, espejo de GitHub, cancelacion de descargas y contacto para licencias.",
   "published": "2026-12-28T00:00:00+00:00"
 }
