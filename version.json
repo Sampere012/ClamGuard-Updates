@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
   "url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamguard-app/ClamGuard-Setup-2.0.0.exe",
-  "sha256": "cec849e11b9a0d130f7aaee1f971835bc435dd3382bdc9df0d4f9b721fb30a0c",
-  "size": 38527416,
-  "notes": "Instalador oficial con licencia obligatoria, espejo de GitHub, cancelacion de descargas y contacto para licencias.",
-  "published": "2026-12-28T00:00:00+00:00"
+  "sha256": "8c6aa9a1d46735f571b30dc1f2b93bea233b090169e7401cd3a3c395d40bb220",
+  "size": 43030431,
+  "notes": "Correcciones Windows: instalacion de ClamAV elevada con UAC (corrige error 1406) con asistente Siguiente-Siguiente automatico o boton dedicado y reutilizacion del paquete ya descargado; fin de avisos repetitivos de .exe y doble extension (regla estricta, monitor de ubicaciones opcional, cooldown 24 h, boton Ignorar/No volver a notificar y lista de confianza); errores de permiso o 'no se pudo abrir' ya no se cuentan como virus ni mandan a cuarentena y restaurar devuelve permisos normales de usuario; panel web y GUI muestran dias restantes de licencia (o vitalicia).",
+  "published": "2026-12-29T17:24:50Z"
 }
