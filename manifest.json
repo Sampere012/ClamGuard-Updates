@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "updated": "2026-12-31T23:34:20Z",
+  "updated": "2027-01-01T06:49:44Z",
   "database": {
     "daily.cvd": {
-      "version": "28227",
-      "built": "31 Dec 2026 06-28 +0000",
-      "signatures": "355833",
-      "size": 23444572,
-      "sha256": "26c87812416795d73f26f2c2b1ad4eaf4aba8c393de31ac489c30f254e43d6a6",
-      "md5": "d8162063f3c33293518c2748d4e9bd5e",
+      "version": "28228",
+      "built": "01 Jan 2027 06-25 +0000",
+      "signatures": "355831",
+      "size": 23444636,
+      "sha256": "4fd749f5e2348c0f4f2141b4b44375a164f5b14a51bacde4bb19fa27b2a96103",
+      "md5": "fb1a4c6fa9e86063c988c47c4f56f04e",
       "url": "https://raw.githubusercontent.com/Sampere012/ClamGuard-Updates/main/db/daily.cvd",
       "release_url": "https://github.com/Sampere012/ClamGuard-Updates/releases/download/clamav-db/daily.cvd"
     },
